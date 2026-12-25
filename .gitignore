@@ -274,3 +274,6 @@ TSWLatexianTemp*
 
 # Makeindex log files
 *.lpz
+
+# Compiled thesis (built by GitHub Actions)
+/PhD.pdf

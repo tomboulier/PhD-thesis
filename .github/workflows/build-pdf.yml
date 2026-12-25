@@ -1,0 +1,33 @@
+# Compile the thesis and publish the resulting PDF as a workflow artifact.
+name: Build PDF
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+
+      # Keep this list in sync with the "Requirements" section of README.md.
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            make ghostscript cm-super \
+            texlive-latex-extra texlive-science texlive-plain-generic \
+            texlive-fonts-recommended texlive-fonts-extra texlive-font-utils
+
+      - name: Compile the thesis
+        run: make build-pdf
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: PhD-thesis
+          path: PhD.pdf
+          if-no-files-found: error

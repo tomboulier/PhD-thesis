@@ -630,6 +630,10 @@ stereo-iso-mer Round-table}
 	\epigraph{\epitext #1\episkip}{\epiauthor #2\\\epititle #3 \epidate(#4)}\noindent}
 
 % *************** Other ***************
+% Reference used in a section title (app/app_dico.tex). The running head is upper-cased, which would turn the label into "EQ:DGAMMA".
+% Hiding the reference in a robust command keeps the label intact.
+\DeclareRobustCommand{\eqrefDGamma}{\eqref{eq:DGamma}}
+
 \renewcommand{\thefootnote}{\fnsymbol{footnote}}
 
 % *************** End of document style definition ***************
